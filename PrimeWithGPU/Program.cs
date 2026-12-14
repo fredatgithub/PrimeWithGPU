@@ -47,8 +47,8 @@ namespace PrimeWithGPU
         Display($"{prime} is prime.");
       }
 
-      Display($"CPU: {cpuTimer.Elapsed.TotalMilliseconds:F3} ms");
-      Display($"GPU (including transfers): {gpuTimer.Elapsed.TotalMilliseconds:F3} ms");
+      Display($"CPU: {FormatElapsed(cpuTimer.Elapsed)}");
+      Display($"GPU (including transfers): {FormatElapsed(gpuTimer.Elapsed)}");
 
       Display("Press any key to exit...");
       Console.ReadKey();
@@ -57,6 +57,11 @@ namespace PrimeWithGPU
     private static bool IsPrimeWithGpu(int number, GpuPrimeChecker gpu)
     {
       return gpu.IsPrime(number);
+    }
+
+    private static string FormatElapsed(TimeSpan elapsed)
+    {
+      return $"{(int)elapsed.TotalHours:00}h{elapsed.Minutes:00}m{elapsed.Seconds:00}s{elapsed.Milliseconds:000}ms";
     }
 
     private static bool IsPrimeWithCpu(int number)
