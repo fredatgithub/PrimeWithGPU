@@ -1,1 +1,1 @@
-# PrimeWithGPU
+# Prime with GPU
