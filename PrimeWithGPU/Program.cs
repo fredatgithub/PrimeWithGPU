@@ -1,6 +1,4 @@
-﻿using ILGPU.Runtime;
-using ILGPU.Runtime.Cuda;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 namespace PrimeWithGPU
 {
@@ -12,7 +10,7 @@ namespace PrimeWithGPU
       Action<string> Display = (message) => Console.WriteLine(message);
       Display("Starting PrimeWithGPU...");
       var startNumber = 2;
-      var endNumber = 1_000;
+      var endNumber = 1_000_000;
 
       var cpuPrimes = new List<int>();
       var cpuTimer = Stopwatch.StartNew();
@@ -36,7 +34,7 @@ namespace PrimeWithGPU
           gpuPrimes.Add(i);
         }
       }
-      
+
       gpuTimer.Stop();
 
       if (!cpuPrimes.SequenceEqual(gpuPrimes))
