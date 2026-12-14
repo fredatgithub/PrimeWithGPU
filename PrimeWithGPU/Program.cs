@@ -10,7 +10,7 @@
       var endNumber = 1_000;
       for (int i = startNumber; i <= endNumber; i++)
       {
-        if (IsPrime(i))
+        if (IsPrimeWithGpu(i))
         {
           Display($"{i} is prime.");
         }
@@ -22,7 +22,12 @@
       Console.ReadKey();
     }
 
-    private static bool IsPrime(int number)
+    private static bool IsPrimeWithGpu(int number)
+    {
+      
+    }
+
+    private static bool IsPrimeWithCpu(int number)
     {
       if (number < 2) return false;
       if (number == 2 || number == 3 || number == 5 || number == 7) return true;
